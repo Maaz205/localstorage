@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            background: #0d6efd;
+            padding: 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        #home {
+            background: #e1f0ff;
+            padding-top: 120px;
+        }
+        #about {
+            background: #f9f9f9;
+        }
+        #services {
+            background: #eef8ff;
+        }
+        #contact {
+            background: #f5f5f5;
+        }
+
+        
+        input, textarea, button {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            background: #0d6efd;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+    
+  body { font-family: Arial; margin:0; padding:0; background:#f2f2f2;}
+  .form { background:#fff; padding:30px; width:300px; text-align:center; border-radius:10px; margin:100px auto; box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+  input { width:90%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc;}
+  button { width:95%; padding:10px; margin-top:10px; background:#0d6efd; color:#fff; border:none; border-radius:5px; cursor:pointer;}
+  button:hover { background:#0056b3;}
+  .to { margin-top:15px; color:#0d6efd; cursor:pointer;}
+  #main { display:none; padding:50px; text-align:center;}
+  #logout { margin-top:20px; padding:10px 20px; background:red; color:#fff; border:none; border-radius:5px; cursor:pointer;}
+  #logout:hover { background:#b30000;}
+    </style>
+</head>
+<body>
+<div class="form" id="login">
+  <h2>Login</h2>
+  <input type="email" id="loginMail" placeholder="Enter your email"><br>
+  <input type="password" id="loginPass" placeholder="Enter your password"><br>
+  <button onclick="loginUser()">Login</button>
+  <div class="to" onclick="showSignIn()">Don't have an account? Sign In</div>
+</div>
+
+<div class="form" id="signin" style="display:none;">
+  <h2>Sign In</h2>
+  <input type="text" id="signinName" placeholder="Enter your name"><br>
+  <input type="email" id="signinMail" placeholder="Enter your email"><br>
+  <input type="password" id="signinPass" placeholder="Enter your password"><br>
+  <button onclick="signUser()">Sign In</button>
+  <div class="to" onclick="showLogin()">Already have an account? Login</div>
+</div>
+
+
+<div id="main">
+ <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+
+    <section id="home">
+        <h1>Welcome!</h1>
+        <p>This is clean and one page website hai.</p>
+    </section>
+
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I make website and this my one page layout for demo .</p>
+    </section>
+
+    
+    <section id="services">
+        <h2>My Services</h2>
+        <p>•Web Design <br>• Web Development <br>• UI/UX Design</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+<p>• 03344678321 <br>• test@gmail.com <br> </p>
+    
+    </section>
+<button id="logout" onclick="logoutUser()">Logout</button>
+</div>
+  
+
+<script>
+
+
+function showSignIn() {
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('signin').style.display = 'block';
+}
+
+function showLogin() {
+  document.getElementById('signin').style.display = 'none';
+  document.getElementById('login').style.display = 'block';
+}
+
+function signUser() {
+    var name = document.getElementById('signinName').value;
+    var mail = document.getElementById('signinMail').value;
+    var pass = document.getElementById('signinPass').value;
+
+    if(!name || !mail || !pass) {
+        alert("Fill all fields");
+        return;
+    }
+    var user = {name: name, email: mail, password: pass};
+    localStorage.setItem('user', JSON.stringify(user));
+    alert("Sign In successful! Now login");
+
+    document.getElementById('signinName').value = '';
+    document.getElementById('signinMail').value = '';
+    document.getElementById('signinPass').value = '';
+
+    showLogin();
+}
+
+function loginUser() {
+    var mail = document.getElementById('loginMail').value;
+    var pass = document.getElementById('loginPass').value;
+
+    if(!mail || !pass) {
+        alert("Fill all fields");
+        return;
+    }
+
+    var user = JSON.parse(localStorage.getItem('user'));
+    if(user && user.email === mail && user.password === pass) {
+        alert("Login Successful!");
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('signin').style.display = 'none';
+        document.getElementById('main').style.display = 'block';
+        localStorage.setItem('loggedIn', 'true');
+        localStorage.setItem('currentUserName', user.name);
+    } else {
+        alert("user not registered!");
+    }
+
+    document.getElementById('loginMail').value = '';
+    document.getElementById('loginPass').value = '';
+}
+
+function logoutUser() {
+  localStorage.setItem('loggedIn', 'false');
+  localStorage.removeItem('currentUserName');
+  document.getElementById('main').style.display = 'none';
+  showLogin();
+}
+</script>
+
+</body>
+</html>
